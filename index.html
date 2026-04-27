@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corbière Capital — Channel Islands & European Finance Brokerage</title>
+
+<style>
+/* Fonts */
+@font-face{font-family:'DM Mono';src:url('fonts/DMMono-Light.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap;}
+@font-face{font-family:'DM Mono';src:url('fonts/DMMono-LightItalic.ttf') format('truetype');font-weight:300;font-style:italic;font-display:swap;}
+@font-face{font-family:'DM Mono';src:url('fonts/DMMono-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'DM Mono';src:url('fonts/DMMono-Italic.ttf') format('truetype');font-weight:400;font-style:italic;font-display:swap;}
+@font-face{font-family:'DM Mono';src:url('fonts/DMMono-Medium.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:'DM Mono';src:url('fonts/DMMono-MediumItalic.ttf') format('truetype');font-weight:500;font-style:italic;font-display:swap;}
+@font-face{font-family:'Fraunces';src:url('fonts/Fraunces-VariableFont_SOFT_WONK_opsz_wght.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Fraunces';src:url('fonts/Fraunces-Italic-VariableFont_SOFT_WONK_opsz_wght.ttf') format('truetype');font-weight:100 900;font-style:italic;font-display:swap;}
+@font-face{font-family:'Epilogue';src:url('fonts/Epilogue-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Epilogue';src:url('fonts/Epilogue-Italic-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-style:italic;font-display:swap;}
+
+/* Design tokens */
+:root {
+  --midnight:    #0A1628;
+  --navy:        #0F1E35;
+  --gold:        #C49A35;
+  --gold-dark:   #A8832A;
+  --gold-light:  #D4B05A;
+  --gold-pale:   #F5EFE0;
+  --linen:       #F6F1EA;
+  --stone:       #E2DDD4;
+  --stone-mid:   #C4BFB4;
+  --slate:       #7A756E;
+  --white:       #FDFCFA;
+  --font-serif:  'Fraunces', Georgia, serif;
+  --font-sans:   'Epilogue', system-ui, sans-serif;
+  --font-mono:   'DM Mono', 'Courier New', monospace;
+}
+
+/* Reset */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--linen);
+  color: var(--granite);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+button { cursor: pointer; }
+a { text-decoration: none; }
+
+/* Nav mobile */
+.mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+.mobile-menu { display: none; }
+.desktop-nav { display: flex; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .desktop-nav    { display: none !important; }
+  .mobile-menu-btn { display: flex !important; align-items: center; justify-content: center; }
+  .mobile-menu    { display: block !important; }
+
+  .grid-3         { grid-template-columns: 1fr !important; }
+  .grid-2         { grid-template-columns: 1fr !important; }
+  .grid-2-1       { grid-template-columns: 1fr !important; }
+  .bio-card       { grid-template-columns: 1fr !important; }
+  .form-row       { grid-template-columns: 1fr !important; }
+  .enquire-cols   { grid-template-columns: 1fr !important; }
+  .credentials-row { grid-template-columns: 1fr !important; }
+
+  .hero-title     { font-size: 44px !important; line-height: 1.06 !important; }
+  .page-title     { font-size: 38px !important; line-height: 1.08 !important; }
+  .section-title  { font-size: 26px !important; margin-bottom: 24px !important; }
+  .cta-headline   { font-size: 26px !important; }
+
+  .section-pad    { padding: 52px 20px !important; }
+  .hero-pad       { padding: 60px 20px 48px !important; }
+  .nav-inner      { padding: 0 20px !important; }
+  .cta-wrap       { padding: 0 20px 52px !important; }
+  .cta-block      { flex-direction: column !important; gap: 20px !important; padding: 32px 24px !important; }
+  .footer-inner   { flex-direction: column !important; gap: 20px !important; padding: 36px 20px 28px !important; }
+  .footer-copy    { padding: 14px 20px !important; }
+  .stat-val       { font-size: 18px !important; min-width: 80px !important; }
+
+  .stats-bar      { grid-template-columns: 1fr 1fr !important; padding: 0 20px !important; }
+  .stats-bar > div { padding: 20px 12px !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; }
+  .stats-bar > div:nth-child(odd)  { border-right: 1px solid rgba(255,255,255,0.06) !important; }
+  .stats-bar > div:nth-last-child(-n+2) { border-bottom: none !important; }
+}
+
+/* Parallax mobile fallback — background-attachment:fixed breaks on iOS */
+@media (max-width: 768px) {
+  section[style*="background-attachment"] {
+    background-attachment: scroll !important;
+  }
+}
+
+/* Hero animations (CSS-only, no observer needed) */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.55s ease both; }
+.fade-up-d1 { animation-delay: 0.1s; }
+.fade-up-d2 { animation-delay: 0.2s; }
+.fade-up-d3 { animation-delay: 0.3s; }
+.fade-up-d4 { animation-delay: 0.4s; }
+
+/* ── Scroll-reveal — clean fade + lift, no scale jitter ── */
+.sr {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s cubic-bezier(0,0,0.2,1),
+              transform 0.9s cubic-bezier(0,0,0.2,1);
+}
+.sr.in-view { opacity: 1; transform: translateY(0); }
+.sr-d1 { transition-delay: 0.06s; }
+.sr-d2 { transition-delay: 0.13s; }
+.sr-d3 { transition-delay: 0.20s; }
+.sr-d4 { transition-delay: 0.27s; }
+.sr-d5 { transition-delay: 0.34s; }
+
+/* ── Eyebrow line-grow ── */
+.eyebrow-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.eyebrow-line {
+  display: inline-block; height: 1px; width: 0; background: currentColor;
+  transition: width 0.55s cubic-bezier(0.16,1,0.3,1) 0.1s;
+}
+.eyebrow-wrap.in-view .eyebrow-line { width: 28px; }
+.eyebrow-wrap {
+  opacity: 0; transform: translateX(-10px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.eyebrow-wrap.in-view { opacity: 1; transform: translateX(0); }
+
+/* ── Word-reveal — used on SectionTitle ── */
+.wr-word { display: inline-block; overflow: hidden; vertical-align: bottom; line-height: 1.25; }
+.wr-inner {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.75s cubic-bezier(0.16,1,0.3,1);
+}
+.wr-active .wr-inner { transform: translateY(0); }
+
+/* ── Card hover — spring easing ── */
+.card {
+  transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1),
+              box-shadow 0.35s ease,
+              border-color 0.25s ease !important;
+}
+.card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: 0 22px 52px rgba(0,0,0,0.11) !important;
+  border-color: #C49A35 !important;
+}
+
+/* ── Logo float ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-7px); }
+}
+.float-logo { animation: float 5s ease-in-out infinite; }
+
+/* ── CTA shimmer overlay ── */
+@keyframes shimmer {
+  0%   { background-position: -300% center; }
+  100% { background-position: 300% center; }
+}
+.cta-shimmer::after {
+  content: ''; position: absolute; inset: 0; border-radius: 8px; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(196,154,53,0.06) 50%, transparent 65%);
+  background-size: 300% auto;
+  animation: shimmer 5s linear infinite;
+}
+
+/* ── Hero headline clip reveal ── */
+@keyframes clipReveal {
+  from { clip-path: inset(0 100% 0 0); opacity: 0.4; }
+  to   { clip-path: inset(0 0% 0 0);   opacity: 1; }
+}
+.hero-word { display: inline-block; animation: clipReveal 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+.hero-word-d1 { animation-delay: 0.05s; }
+.hero-word-d2 { animation-delay: 0.18s; }
+.hero-word-d3 { animation-delay: 0.31s; }
+
+/* ── Stat number pulse on entry ── */
+@keyframes statPop {
+  0%   { transform: scale(0.85); opacity: 0; }
+  60%  { transform: scale(1.04); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+.stat-pop { opacity: 0; }
+.stat-pop.in-view { animation: statPop 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<!-- Google Analytics — replace G-9B96G7S8PP with your Measurement ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9B96G7S8PP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9B96G7S8PP');
+</script>
+</head>
+<body>
+<div id="root"></div>
+
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ─── Logo ───────────────────────────────────────────────────────── */
+
+function LogoMark({ size = 22, color = '#FDFCFA' }) {
+  // Geometric Corbière lighthouse — tower, lantern room, peaked cap, causeway line
+  const w = size * (13 / 24);
+  return (
+    <svg width={w} height={size} viewBox="0 0 13 24" fill="none" style={{ display: 'block', flexShrink: 0 }}>
+      {/* Causeway / sea line */}
+      <rect x="0" y="22" width="13" height="1.5" fill={color} opacity="0.3" rx="0.5"/>
+      {/* Rocky base */}
+      <path d="M2,22 L2,19.5 Q6.5,17.5 11,19.5 L11,22 Z" fill={color} opacity="0.45"/>
+      {/* Tower */}
+      <rect x="5" y="10" width="3" height="10" fill={color}/>
+      {/* Lantern room — slightly wider */}
+      <rect x="3.5" y="7" width="6" height="4" fill={color}/>
+      {/* Peaked cap */}
+      <polygon points="4,7 6.5,2.5 9,7" fill={color}/>
+      {/* Light — gold */}
+      <circle cx="6.5" cy="9" r="1.2" fill="#C49A35"/>
+    </svg>
+  );
+}
+
+/* ─── Shared Primitives ──────────────────────────────────────────── */
+
+function Eyebrow({ children, light }) {
+  return (
+    <div className="eyebrow-wrap" style={{ color: light ? '#D4B05A' : '#C49A35' }}>
+      <span className="eyebrow-line" />
+      <p style={{
+        fontSize: 11, fontWeight: 500, letterSpacing: '0.15em',
+        textTransform: 'uppercase', margin: 0,
+        fontFamily: "'Epilogue', sans-serif"
+      }}>{children}</p>
+    </div>
+  );
+}
+
+function SectionTitle({ children, light }) {
+  const ref = useRef(null);
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const obs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { setActive(true); obs.disconnect(); } },
+      { threshold: 0.15 }
+    );
+    obs.observe(el); return () => obs.disconnect();
+  }, []);
+  const words = typeof children === 'string' ? children.split(' ') : null;
+  const baseStyle = {
+    fontFamily: "'Fraunces', serif", fontSize: 36, fontWeight: 400,
+    lineHeight: 1.2, color: light ? '#FDFCFA' : '#0A1628', marginBottom: 36,
+  };
+  if (!words) return <h2 ref={ref} className={`section-title sr sr-d1${active?' in-view':''}`} style={baseStyle}>{children}</h2>;
+  return (
+    <h2 ref={ref} className="section-title" style={baseStyle}>
+      {words.map((word, i) => (
+        <span key={i} className={`wr-word${active?' wr-active':''}`}
+          style={{ marginRight: i < words.length-1 ? '0.28em' : 0 }}>
+          <span className="wr-inner" style={{ transitionDelay: `${i * 0.09}s` }}>{word}</span>
+        </span>
+      ))}
+    </h2>
+  );
+}
+
+function Btn({ children, variant = 'primary', onClick, small }) {
+  const base = {
+    fontFamily: "'Epilogue', sans-serif", fontSize: small ? 11 : 12,
+    fontWeight: 500, letterSpacing: '0.09em', textTransform: 'uppercase',
+    cursor: 'pointer', border: 'none',
+    padding: small ? '10px 20px' : '14px 28px',
+    transition: 'background 0.2s, color 0.2s, border-color 0.2s',
+  };
+  const styles = {
+    primary:   { background: '#C49A35', color: '#0A1628', border: 'none' },
+    secondary: { background: 'transparent', color: '#0A1628', border: '1px solid #0A1628' },
+    ghost:     { background: 'transparent', color: '#FDFCFA', border: '1px solid rgba(255,255,255,0.3)' },
+    'ghost-teal': { background: 'transparent', color: '#C49A35', border: '1px solid #C49A35' },
+  };
+  return <button style={{ ...base, ...styles[variant] }} onClick={onClick}>{children}</button>;
+}
+
+/* ─── Nav ────────────────────────────────────────────────────────── */
+
+function Nav({ page, navigate }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 6);
+    window.addEventListener('scroll', handler, { passive: true });
+    return () => window.removeEventListener('scroll', handler);
+  }, []);
+
+  // Close menu on page change
+  useEffect(() => { setMenuOpen(false); }, [page]);
+
+  const go = (p) => { navigate(p); setMenuOpen(false); };
+
+  return (
+    <nav style={{
+      position: 'sticky', top: 0, zIndex: 100,
+      background: scrolled || menuOpen ? 'rgba(10,22,40,0.98)' : '#0A1628',
+      backdropFilter: 'blur(8px)',
+      borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : 'none',
+      transition: 'background 0.3s',
+    }}>
+      <div className="nav-inner" style={{
+        maxWidth: 1200, margin: '0 auto',
+        display: 'flex', alignItems: 'center',
+        height: 54, padding: '0 48px', gap: 28,
+      }}>
+        {/* Wordmark + mark */}
+        <span onClick={() => go('home')} style={{
+          display: 'flex', alignItems: 'center', gap: 9,
+          marginRight: 'auto', cursor: 'pointer', userSelect: 'none',
+        }}>
+          <LogoMark size={22} color="#FDFCFA" />
+          <span style={{ fontFamily: "'Fraunces', serif", fontSize: 19, fontWeight: 400, color: '#FDFCFA', letterSpacing: '0.02em' }}>
+            Corbière
+          </span>
+        </span>
+
+        {/* Desktop links */}
+        <div className="desktop-nav" style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
+          {[['Sectors', 'sectors'], ['Intermediaries', 'intermediaries'], ['About', 'about']].map(([label, p]) => (
+            <a key={label} onClick={() => go(p)} style={{
+              fontSize: 11, fontWeight: 500, letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: page === p ? '#FDFCFA' : '#C4BFB4',
+              cursor: 'pointer', transition: 'color 0.2s',
+            }}
+            onMouseEnter={e => e.target.style.color = '#FDFCFA'}
+            onMouseLeave={e => e.target.style.color = page === p ? '#FDFCFA' : '#C4BFB4'}>
+              {label}
+            </a>
+          ))}
+          <button onClick={() => go('enquire')} style={{
+            background: '#C49A35', color: '#0A1628', border: 'none',
+            padding: '9px 18px', fontFamily: "'Epilogue', sans-serif",
+            fontSize: 11, fontWeight: 500, letterSpacing: '0.09em',
+            textTransform: 'uppercase', cursor: 'pointer', marginLeft: 4,
+            transition: 'background 0.2s',
+          }}
+          onMouseEnter={e => e.currentTarget.style.background = '#A8832A'}
+          onMouseLeave={e => e.currentTarget.style.background = '#C49A35'}>
+            Enquire
+          </button>
+        </div>
+
+        {/* Hamburger (mobile only) */}
+        <button className="mobile-menu-btn" onClick={() => setMenuOpen(o => !o)}
+          aria-label="Toggle menu">
+          <svg width="22" height="16" viewBox="0 0 22 16" fill="none">
+            <rect y="0"  width="22" height="1.8" rx="1" fill={menuOpen ? '#FDFCFA' : '#C4BFB4'}
+              style={{ transformOrigin: '11px 0.9px', transform: menuOpen ? 'rotate(45deg) translateY(6.2px)' : 'none', transition: 'transform 0.25s' }} />
+            <rect y="7"  width="22" height="1.8" rx="1" fill={menuOpen ? '#FDFCFA' : '#C4BFB4'}
+              style={{ opacity: menuOpen ? 0 : 1, transition: 'opacity 0.2s' }} />
+            <rect y="14" width="22" height="1.8" rx="1" fill={menuOpen ? '#FDFCFA' : '#C4BFB4'}
+              style={{ transformOrigin: '11px 14.9px', transform: menuOpen ? 'rotate(-45deg) translateY(-6.2px)' : 'none', transition: 'transform 0.25s' }} />
+          </svg>
+        </button>
+      </div>
+
+      {/* Mobile dropdown menu */}
+      <div className="mobile-menu" style={{
+        borderTop: '1px solid rgba(255,255,255,0.08)',
+        padding: menuOpen ? '20px 20px 24px' : '0 20px',
+        maxHeight: menuOpen ? 300 : 0,
+        overflow: 'hidden',
+        transition: 'max-height 0.3s ease, padding 0.3s ease',
+      }}>
+        {[['Sectors', 'sectors'], ['Intermediaries', 'intermediaries'], ['About', 'about']].map(([label, p]) => (
+          <a key={label} onClick={() => go(p)} style={{
+            display: 'block', padding: '12px 0',
+            borderBottom: '1px solid rgba(255,255,255,0.06)',
+            fontSize: 12, fontWeight: 500, letterSpacing: '0.12em',
+            textTransform: 'uppercase', color: '#C4BFB4', cursor: 'pointer',
+          }}>{label}</a>
+        ))}
+        <button onClick={() => go('enquire')} style={{
+          marginTop: 16, width: '100%',
+          background: '#C49A35', color: '#0A1628', border: 'none',
+          padding: '13px 0', fontFamily: "'Epilogue', sans-serif",
+          fontSize: 12, fontWeight: 500, letterSpacing: '0.09em',
+          textTransform: 'uppercase', cursor: 'pointer',
+        }}>Enquire</button>
+      </div>
+    </nav>
+  );
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────── */
+
+function Footer({ navigate }) {
+  return (
+    <footer style={{ background: '#0A1628' }}>
+      <div className="footer-inner" style={{
+        maxWidth: 1200, margin: '0 auto',
+        display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
+        padding: '48px 48px 36px',
+        flexWrap: 'wrap', gap: 32,
+      }}>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+            <LogoMark size={28} color="#FDFCFA" />
+            <span style={{ fontFamily: "'Fraunces', serif", fontSize: 22, fontWeight: 300, color: '#FDFCFA', lineHeight: 1 }}>
+              Corbière Capital
+            </span>
+          </div>
+          <div style={{ fontSize: 12, color: '#7A756E', fontWeight: 300, letterSpacing: '0.05em' }}>
+            Channel Islands &amp; European Finance Brokerage
+          </div>
+        </div>
+
+        <div>
+          <div style={{ display: 'flex', gap: 28, marginBottom: 16, flexWrap: 'wrap' }}>
+            {[['How it works', 'home'], ['Sectors', 'sectors'], ['Intermediaries', 'intermediaries'], ['About', 'about'], ['Enquire', 'enquire']].map(([label, p]) => (
+              <a key={label} onClick={() => navigate(p)} style={{
+                fontSize: 11, fontWeight: 500, letterSpacing: '0.1em',
+                textTransform: 'uppercase', color: '#7A756E', cursor: 'pointer',
+                transition: 'color 0.2s',
+              }}
+              onMouseEnter={e => e.target.style.color = '#C4BFB4'}
+              onMouseLeave={e => e.target.style.color = '#7A756E'}>
+                {label}
+              </a>
+            ))}
+          </div>
+          <div style={{ fontSize: 11, color: '#4A4540', lineHeight: 1.9 }}>
+            Corbière Capital Ltd · Incorporated in Jersey<br />
+            Non-regulated activity only. All enquiries confidential.
+          </div>
+        </div>
+      </div>
+      <div className="footer-copy" style={{ borderTop: '1px solid rgba(255,255,255,0.05)', padding: '16px 48px', maxWidth: 1200, margin: '0 auto' }}>
+        <span style={{ fontSize: 10, color: '#4A4540', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+          © 2025 Corbière Capital Ltd
+        </span>
+      </div>
+    </footer>
+  );
+}
+
+/* ─── Home Page ──────────────────────────────────────────────────── */
+
+function GeometricBg() {
+  return (
+    <svg style={{
+      position: 'absolute', top: 0, right: 0,
+      width: '55%', height: '100%', opacity: 0.09,
+      pointerEvents: 'none',
+      animation: 'float 12s ease-in-out infinite',
+    }} viewBox="0 0 600 500" preserveAspectRatio="xMaxYMid slice">
+      <polygon points="600,0 600,500 180,500" fill="#C49A35"/>
+      <polygon points="600,0 380,0 600,210" fill="#D4B05A"/>
+      <line x1="180" y1="500" x2="600" y2="0" stroke="#D4B05A" strokeWidth="1.5"/>
+      <line x1="280" y1="500" x2="600" y2="80" stroke="#D4B05A" strokeWidth="0.6"/>
+      <line x1="420" y1="500" x2="600" y2="200" stroke="#A8832A" strokeWidth="0.5"/>
+    </svg>
+  );
+}
+
+function HeroSection({ navigate }) {
+  return (
+    <section style={{
+      backgroundImage: 'linear-gradient(rgba(10,22,40,0.72), rgba(10,22,40,0.88)), url(https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1600&q=80)',
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundAttachment: 'fixed',
+      padding: '100px 48px 88px',
+      position: 'relative', overflow: 'hidden',
+    }} className="hero-pad">
+      <GeometricBg />
+      <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative' }}>
+        <Eyebrow light>Channel Islands &amp; European Finance Brokerage</Eyebrow>
+        <h1 className="hero-title" style={{
+          fontFamily: "'Fraunces', serif",
+          fontSize: 76, fontWeight: 300, lineHeight: 1.04,
+          color: '#FDFCFA', maxWidth: 560, marginBottom: 28,
+          fontOpticalSizing: 'auto',
+        }}>
+          <span className="hero-word hero-word-d1">Capital,</span>
+          <br />
+          <em style={{ fontStyle: 'italic', color: '#C49A35' }}>
+            <span className="hero-word hero-word-d2">bridged.</span>
+          </em>
+        </h1>
+        <p className="fade-up fade-up-d2" style={{
+          fontSize: 17, fontWeight: 300, color: '#C4BFB4',
+          maxWidth: 480, lineHeight: 1.8, marginBottom: 40,
+        }}>
+          We are an independent property finance brokerage based in Jersey. We specialise in deals above £3M across the Channel Islands and Europe, working with a lender network that spans island-licensed banks, family offices, and private credit providers. Our fee is earned on completion, with no charges before that point.
+        </p>
+        <div className="fade-up fade-up-d3" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <Btn onClick={() => navigate('enquire')}>Describe your deal</Btn>
+          <Btn variant="ghost" onClick={() => navigate('intermediaries')}>For intermediaries</Btn>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StatsBar() {
+  const items = [
+    { val: '£2.5B+', label: 'Combined deal track record' },
+    { val: '20+',    label: 'Years of principal experience' },
+    { val: '5',      label: 'Finance sectors covered' },
+    { val: '0',      label: 'Fees charged before completion' },
+  ];
+  return (
+    <div style={{ background: '#0F1E35', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <div className="stats-bar" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 48px', display: 'grid', gridTemplateColumns: 'repeat(4,1fr)' }}>
+        {items.map(({ val, label }, i) => (
+          <div key={i} className="stat-pop" style={{
+            padding: '26px 20px', textAlign: 'center',
+            borderRight: i < items.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none',
+          }}>
+            <div style={{ fontFamily: "'Fraunces', serif", fontSize: 34, fontWeight: 300, color: '#C49A35', lineHeight: 1, marginBottom: 6 }}>{val}</div>
+            <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#7A8BA8' }}>{label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function HowItWorksSection() {
+  const steps = [
+    { n: '01', title: 'Tell us about your deal', body: 'Give us a brief on the asset, the loan size required, and your timeline. All conversations at this stage are confidential and carry no obligation.' },
+    { n: '02', title: 'We approach the right lenders', body: 'We identify the lenders best suited to the deal and approach them on your behalf. Nothing progresses without your explicit instruction.' },
+    { n: '03', title: 'Fee on completion', body: 'We earn our fee when the transaction completes. There is no retainer, no search fee, and no charge of any kind if a deal does not close.', active: true },
+  ];
+  return (
+    <section className="section-pad" style={{ padding: '80px 48px', borderTop: '1px solid #E2DDD4' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+        <Eyebrow>02 — How it works</Eyebrow>
+        <SectionTitle>How we work</SectionTitle>
+        <div className="grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14 }}>
+          {steps.map((s, i) => (
+            <div key={s.n} className={`sr sr-d${i+1}`} style={{
+              background: s.active ? '#F5EFE0' : '#FDFCFA',
+              border: `1px solid ${s.active ? '#C49A35' : '#E2DDD4'}`,
+              borderRadius: 8, padding: '28px 24px',
+              transition: 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-9px) scale(1.01)'; e.currentTarget.style.boxShadow = '0 24px 56px rgba(0,0,0,0.13)'; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
+              <div style={{
+                fontFamily: "'Fraunces', serif", fontSize: 40, fontWeight: 300,
+                color: s.active ? '#A8832A' : '#C4BFB4',
+                lineHeight: 1, marginBottom: 16,
+              }}>{s.n}</div>
+              <h4 style={{
+                fontFamily: "'Fraunces', serif", fontSize: 20, fontWeight: 400,
+                marginBottom: 10, color: s.active ? '#C49A35' : '#0A1628',
+              }}>{s.title}</h4>
+              <p style={{ fontSize: 14, color: '#7A756E', lineHeight: 1.7 }}>{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SectorsSection({ navigate }) {
+  const sectors = [
+    { tag: 'Development Finance', title: 'Residential & Mixed-Use Development', body: 'Senior debt for ground-up and conversion schemes. Typically 12–24 months. LTV 60–70%.', metrics: [['Loan Size','£5–25M'],['LTV','60–70%'],['Tenure','12–24mo']] },
+    { tag: 'Senior Bridging',     title: 'Short-Term Bridge Finance',           body: 'Asset-backed bridging for acquisitions, refurbishment, and time-critical completions.',  metrics: [['Loan Size','£5–15M'],['LTV','Up to 75%'],['Tenure','3–18mo']] },
+    { tag: 'Commercial',          title: 'Commercial Property Debt',            body: 'Office, retail, and industrial assets. Channel Islands, mainland UK, and European markets.',               metrics: [['Loan Size','£3M+'],['LTV','55–65%'],['Tenure','12–36mo']] },
+    { tag: 'Residential',         title: 'High-Value Residential & Mortgage',   body: 'Acquisition, development, and mortgage finance for high-value residential property across the Channel Islands and Europe.', metrics: [['Loan Size','£3M+'],['LTV','60–70%'],['Tenure','6–24mo']] },
+    { tag: 'Hotel Finance',       title: 'Hotel & Hospitality Finance',         body: 'Acquisition and development finance for hotel and hospitality assets. Channel Islands, Spain, Portugal, and wider Europe.', metrics: [['Loan Size','£3M+'],['LTV','60–70%'],['Tenure','12–36mo']] },
+  ];
+  return (
+    <section className="section-pad" style={{ padding: '80px 48px', borderTop: '1px solid #E2DDD4', background: '#F6F1EA' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+        <Eyebrow>03 — Sectors</Eyebrow>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 36, flexWrap: 'wrap', gap: 16 }}>
+          <SectionTitle>Where we work</SectionTitle>
+          <button onClick={() => navigate('sectors')} style={{
+            background: 'transparent', color: '#C49A35', border: '1px solid #C49A35',
+            padding: '10px 20px', fontFamily: "'Epilogue', sans-serif",
+            fontSize: 11, fontWeight: 500, letterSpacing: '0.09em', textTransform: 'uppercase',
+            cursor: 'pointer', marginBottom: 36, whiteSpace: 'nowrap', transition: 'background 0.2s, color 0.2s',
+          }}
+          onMouseEnter={e => { e.currentTarget.style.background = '#C49A35'; e.currentTarget.style.color = '#0A1628'; }}
+          onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#C49A35'; }}>
+            All sectors →
+          </button>
+        </div>
+        <div className="grid-2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 14 }}>
+          {sectors.map((s, i) => (
+            <div key={s.tag} className={`sr sr-d${i+1}`} onClick={() => navigate('sectors')} style={{
+              background: '#FDFCFA', border: '1px solid #E2DDD4',
+              borderRadius: 8, padding: '28px 24px',
+              position: 'relative', overflow: 'hidden',
+              cursor: 'pointer', transition: 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease, border-color 0.25s ease',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-9px) scale(1.01)'; e.currentTarget.style.boxShadow = '0 24px 56px rgba(0,0,0,0.13)'; e.currentTarget.style.borderColor = '#C49A35'; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; e.currentTarget.style.borderColor = '#E2DDD4'; }}>
+              <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 3, background: '#C49A35' }} />
+              <span style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#C49A35', background: '#F5EFE0', padding: '3px 9px', borderRadius: 3, display: 'inline-block', marginBottom: 14 }}>{s.tag}</span>
+              <h3 style={{ fontFamily: "'Fraunces', serif", fontSize: 20, fontWeight: 400, marginBottom: 8, color: '#0A1628', lineHeight: 1.2 }}>{s.title}</h3>
+              <p style={{ fontSize: 13, color: '#7A756E', marginBottom: 18, lineHeight: 1.7 }}>{s.body}</p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8, borderTop: '1px solid #E2DDD4', paddingTop: 14 }}>
+                {s.metrics.map(([label, val]) => (
+                  <div key={label}>
+                    <div style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#C4BFB4', marginBottom: 3 }}>{label}</div>
+                    <div style={{ fontFamily: "'Fraunces', serif", fontSize: 18, fontWeight: 400, color: '#0A1628' }}>{val}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CredentialsSection() {
+  return (
+    <section className="section-pad" style={{ padding: '80px 48px', borderTop: '1px solid #E2DDD4' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+        <Eyebrow>04 — Why Corbière</Eyebrow>
+        <SectionTitle>Our terms are simple.</SectionTitle>
+        <div className="grid-3 credentials-row" style={{
+          display: 'grid', gridTemplateColumns: 'repeat(3,1fr)',
+          gap: 1, background: '#E2DDD4', border: '1px solid #E2DDD4',
+          borderRadius: 8, overflow: 'hidden', marginBottom: 40,
+        }}>
+          {[['£3M+','Our primary deal size'],['Jersey','Incorporated & based'],['Zero','Upfront fees charged']].map(([val, label], i) => (
+            <div key={label} className={`sr sr-d${i+1}`} style={{ background: '#FDFCFA', padding: '32px 20px', textAlign: 'center' }}>
+              <div style={{ fontFamily: "'Fraunces', serif", fontSize: 38, fontWeight: 300, color: '#0A1628', marginBottom: 4 }} className="stat-pop">{val}</div>
+              <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#7A756E' }}>{label}</div>
+            </div>
+          ))}
+        </div>
+        <div className="grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+          {[
+            ['No upfront fees', 'We earn our fee when a deal completes. There is no retainer, no upfront search fee, and no charge of any kind before completion. Our incentive is aligned with yours: to close.'],
+            ['Total discretion', 'Every enquiry and every conversation is treated in confidence. We will not approach a lender, share any information, or allow a deal to advance without your explicit instruction.'],
+          ].map(([title, body], i) => (
+            <div key={title} className={`sr sr-d${i+2}`} style={{ background: '#FDFCFA', border: '1px solid #E2DDD4', borderRadius: 8, padding: '24px 28px' }}>
+              <h4 style={{ fontFamily: "'Fraunces', serif", fontSize: 19, fontWeight: 400, color: '#0A1628', marginBottom: 8 }}>{title}</h4>
+              <p style={{ fontSize: 14, color: '#7A756E', lineHeight: 1.75 }}>{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CTABlock({ navigate, headline, sub }) {
+  return (
+    <section className="cta-wrap" style={{ padding: '0 48px 80px' }}>
+      <div className="cta-block cta-shimmer sr" style={{
+        maxWidth: 1200, margin: '0 auto',
+        background: '#0A1628', borderRadius: 8,
+        padding: '52px 52px', position: 'relative', overflow: 'hidden',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 40,
+      }}>
+        <h2 className="cta-headline" style={{
+          fontFamily: "'Fraunces', serif", fontSize: 36, fontWeight: 300,
+          color: '#FDFCFA', lineHeight: 1.2, maxWidth: 360,
+        }} dangerouslySetInnerHTML={{ __html: headline }} />
+        <div>
+          <p style={{ fontSize: 14, color: '#C4BFB4', marginBottom: 22, maxWidth: 300, lineHeight: 1.8 }}>{sub}</p>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <Btn onClick={() => navigate('enquire')}>Describe your deal</Btn>
+            <Btn variant="ghost" onClick={() => navigate('intermediaries')}>For intermediaries</Btn>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HomePage({ navigate }) {
+  return (
+    <div>
+      <HeroSection navigate={navigate} />
+      <StatsBar />
+      <HowItWorksSection />
+      <SectorsSection navigate={navigate} />
+      <CredentialsSection />
+      <CTABlock
+        navigate={navigate}
+        headline="Have a deal<br />above <em style='font-style:italic;color:#C49A35'>£3 million?</em>"
+        sub="Tell us about your deal — borrower or lender. All enquiries are treated in strict confidence."
+      />
+    </div>
+  );
+}
+
+/* ─── Sectors Page ───────────────────────────────────────────────── */
+
+function SectorsPage({ navigate }) {
+  const sectors = [
+    {
+      n: '01',
+      tag: 'Development Finance',
+      title: 'Residential & Mixed-Use Development',
+      intro: 'We arrange senior development debt for ground-up and conversion schemes across the Channel Islands and Europe. Our lender network includes the three Jersey-licensed banks as well as family offices and private capital providers who are actively deploying into Channel Islands and European property.',
+      criteria: [
+        ['Loan size', '£3M – £25M'],
+        ['LTV', '60 – 70%'],
+        ['Tenure', '12 – 24 months'],
+        ['Our fee', '1.5% on completion'],
+        ['Geography', 'Channel Islands & Europe'],
+      ],
+      lenders: [
+        ['Jersey-licensed banks', 'The three principal banks with a lending presence on the island. Prefer well-structured mandates with clear exit strategies.'],
+        ['Family offices', 'Channel Islands and UK-based family offices deploying private capital. Often more flexible on structure; require a trusted introduction.'],
+        ['Private capital', 'Specialist development lenders and private credit funds. Comfortable with complexity; competitive on speed and terms.'],
+      ],
+      deal: 'A borrower is developing 12 residential units on a St Helier brownfield site. Total development cost £14M. We arrange a senior facility of £9M (65% LTV) from a Jersey-licensed bank, structured over 18 months with a single drawdown schedule.',
+    },
+    {
+      n: '02',
+      tag: 'Senior Bridging',
+      title: 'Short-Term Bridge Finance',
+      intro: 'Time-critical completions, acquisitions ahead of longer-term finance, and asset refurbishments. We arrange asset-backed bridging facilities for borrowers who need to move quickly and with certainty. Our lenders are pre-qualified and understand the Channel Islands market.',
+      criteria: [
+        ['Loan size', '£3M – £15M'],
+        ['LTV', 'Up to 70%'],
+        ['Tenure', '3 – 18 months'],
+        ['Our fee', '1.5% on completion'],
+        ['Geography', 'Channel Islands & Europe'],
+      ],
+      lenders: [
+        ['Jersey-licensed banks', 'For borrowers with an existing relationship or a clean credit profile. Usually the most competitive on rate.'],
+        ['Family offices', 'Particularly useful when speed is paramount or the asset profile is unusual. Can move without a full credit committee process.'],
+        ['Private capital', 'Short-term bridge specialists. Higher rate but maximum flexibility. Best for complex or time-compressed situations.'],
+      ],
+      deal: 'A borrower needs to complete on a commercial acquisition in 6 weeks before longer-term financing is arranged. We place a £7M bridge (68% LTV) with a private capital lender at competitive terms, completing in 19 days from mandate.',
+    },
+    {
+      n: '03',
+      tag: 'Commercial',
+      title: 'Commercial Property Debt',
+      intro: 'Office, retail, and industrial assets across the Channel Islands and Europe. Commercial lending in the Channel Islands requires lenders who understand local market dynamics — tenant profiles, lease structures, and island-specific planning constraints. We know which lenders are genuinely active, and can extend that reach across European markets for the right mandate.',
+      criteria: [
+        ['Loan size', '£3M+'],
+        ['LTV', '55 – 65%'],
+        ['Tenure', '12 – 36 months'],
+        ['Our fee', '1.5% on completion'],
+        ['Geography', 'Channel Islands & Europe'],
+      ],
+      lenders: [
+        ['Jersey-licensed banks', 'Prefer income-producing assets with strong covenants. Competitive on rate for the right profile.'],
+        ['Family offices', 'More appetite for assets with shorter lease terms or refurbishment potential. Less constrained by standard credit criteria.'],
+        ['Private capital', 'Will lend where banks will not — shorter leases, vacant possession, transitional assets. Higher rate reflects the risk premium.'],
+      ],
+      deal: 'A borrower acquires a multi-let office building in St Helier. £6.5M facility (60% LTV) arranged with a Jersey-licensed bank. 24-month term with interest rolled during a leasing-up period.',
+    },
+    {
+      n: '04',
+      tag: 'Residential',
+      title: 'High-Value Residential & Mortgage Finance',
+      intro: 'Acquisition, development, and mortgage finance for high-value residential property across the Channel Islands and Europe. The Channel Islands residential market sits outside standard UK lending criteria — local lenders understand island ownership structures, share transfer properties, and the HNW buyer profile that defines the top end of this market.',
+      criteria: [
+        ['Loan size', '£3M+'],
+        ['LTV', '60 – 70%'],
+        ['Tenure', '6 – 24 months'],
+        ['Our fee', '1.5% on completion'],
+        ['Geography', 'Channel Islands & Europe'],
+      ],
+      lenders: [
+        ['Jersey-licensed banks', 'Well-placed for straightforward HNW acquisition and mortgage finance where the borrower profile is strong. Understand local ownership structures.'],
+        ['Family offices', 'Useful for share transfer properties or unusual ownership arrangements that standard lenders find difficult to process.'],
+        ['Private capital', 'Covers refurbishment, development of single high-value units, and situations requiring speed or structural flexibility.'],
+      ],
+      deal: 'A borrower acquires a £9M share transfer property in Trinity. Standard bank lending unavailable due to ownership structure. We place a £6M facility with a family office lender comfortable with Channel Islands share transfer, completing in 3 weeks.',
+    },
+    {
+      n: '05',
+      tag: 'Hotel Finance',
+      title: 'Hotel & Hospitality Finance',
+      intro: 'Acquisition and development finance for hotel and hospitality assets across the Channel Islands and Europe — with particular focus on Spain, Portugal, and the wider Mediterranean. We work with lenders who understand the hospitality sector and can structure facilities around seasonal trading patterns and asset-backed valuations.',
+      criteria: [
+        ['Loan size', '£3M+'],
+        ['LTV', '60 – 70%'],
+        ['Tenure', '12 – 36 months'],
+        ['Our fee', '1.5% on completion'],
+        ['Geography', 'Channel Islands & Europe'],
+      ],
+      lenders: [
+        ['Jersey-licensed banks', 'For established hotel assets with strong trading history and a proven operator. Prefer income-producing properties with clear covenant strength.'],
+        ['Family offices', 'Particularly active in European hospitality. Comfortable with development-stage assets and repositioning strategies.'],
+        ['Private capital', 'Covers acquisition bridges, refurbishment, and repositioning where speed or structural flexibility is required. Higher rate reflects complexity.'],
+      ],
+      deal: 'A borrower acquires a 45-room boutique hotel on the Portuguese Algarve coast. We arrange a €9M acquisition facility (65% LTV) structured over 24 months, with a refinance to longer-term debt following a planned first trading season.',
+    },
+  ];
+
+  return (
+    <div>
+      {/* Hero */}
+      <section className="hero-pad" style={{ backgroundImage: 'linear-gradient(rgba(10,22,40,0.78), rgba(10,22,40,0.90)), url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed', padding: '88px 48px 72px', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', top: 0, right: 0, width: '45%', height: '100%', background: 'linear-gradient(140deg, transparent 30%, rgba(27,107,100,0.12) 100%)', pointerEvents: 'none' }} />
+        <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative' }}>
+          <Eyebrow light>Our Sectors</Eyebrow>
+          <h1 className="page-title fade-up fade-up-d1" style={{ fontFamily: "'Fraunces', serif", fontSize: 58, fontWeight: 300, lineHeight: 1.08, color: '#FDFCFA', maxWidth: 520, marginBottom: 24 }}>
+            Five sectors.<br /><em style={{ fontStyle: 'italic', color: '#C49A35' }}>One standard.</em>
+          </h1>
+          <p className="fade-up fade-up-d2" style={{ fontSize: 16, fontWeight: 300, color: '#C4BFB4', maxWidth: 520, lineHeight: 1.85 }}>
+            We arrange property finance across five sectors: development, bridging, commercial, residential, and hotel. The same lender network, the same fee structure, and the same approach to discretion apply to every deal above £3M, whether it sits in the Channel Islands or further into Europe.
+          </p>
+        </div>
+      </section>
+
+      {/* Fee / Geography / Lenders strip */}
+      <section style={{ borderTop: '1px solid #E2DDD4', borderBottom: '1px solid #E2DDD4', background: '#FDFCFA' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          <div className="grid-3 credentials-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 1, background: '#E2DDD4' }}>
+            {[
+              ['1.5%', 'Our fee — completion only'],
+              ['Channel Islands & Europe', 'Geographies we serve'],
+              ['£3M+', 'Our core deal size'],
+            ].map(([val, label]) => (
+              <div key={label} style={{ background: '#FDFCFA', padding: '28px 32px', textAlign: 'center' }}>
+                <div style={{ fontFamily: "'Fraunces', serif", fontSize: 34, fontWeight: 300, color: '#0A1628', marginBottom: 4 }} className="stat-pop">{val}</div>
+                <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#7A756E' }}>{label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sector detail blocks */}
+      {sectors.map((s, i) => (
+        <section key={s.n} className="section-pad" style={{ padding: '80px 48px', borderTop: '1px solid #E2DDD4', background: i % 2 === 1 ? '#FDFCFA' : '#F6F1EA' }}>
+          <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+
+            {/* Header row */}
+            <div className="sr" style={{ display: 'flex', alignItems: 'flex-start', gap: 20, marginBottom: 32, flexWrap: 'wrap' }}>
+              <div style={{ fontFamily: "'Fraunces', serif", fontSize: 48, fontWeight: 300, color: '#E2DDD4', lineHeight: 1, minWidth: 70 }}>{s.n}</div>
+              <div style={{ flex: 1 }}>
+                <span style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C49A35', background: '#F5EFE0', padding: '3px 10px', borderRadius: 3, display: 'inline-block', marginBottom: 10 }}>{s.tag}</span>
+                <h2 className="section-title" style={{ fontFamily: "'Fraunces', serif", fontSize: 32, fontWeight: 400, color: '#0A1628', lineHeight: 1.2, marginBottom: 0 }}>{s.title}</h2>
+              </div>
+            </div>
+
+            {/* Main grid: intro + criteria | lenders */}
+            <div className="grid-2 sr sr-d1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, marginBottom: 28 }}>
+
+              {/* Left: intro + deal criteria */}
+              <div>
+                <p style={{ fontSize: 15, fontWeight: 300, color: '#7A756E', lineHeight: 1.85, marginBottom: 28 }}>{s.intro}</p>
+                <div style={{ background: i % 2 === 1 ? '#F6F1EA' : '#FDFCFA', border: '1px solid #E2DDD4', borderRadius: 8, overflow: 'hidden' }}>
+                  <div style={{ padding: '14px 20px', borderBottom: '1px solid #E2DDD4' }}>
+                    <span style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7A756E' }}>Deal Criteria</span>
+                  </div>
+                  {s.criteria.map(([label, val], j) => (
+                    <div key={label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '13px 20px', borderBottom: j < s.criteria.length - 1 ? '1px solid #E2DDD4' : 'none' }}>
+                      <span style={{ fontSize: 12, fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#C4BFB4' }}>{label}</span>
+                      <span style={{ fontFamily: "'Fraunces', serif", fontSize: 18, fontWeight: 400, color: label === 'Our fee' ? '#C49A35' : '#0A1628' }}>{val}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right: lender types */}
+              <div>
+                <div style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7A756E', marginBottom: 16 }}>Lender Types</div>
+                <div style={{ display: 'grid', gap: 10 }}>
+                  {s.lenders.map(([type, desc]) => (
+                    <div key={type} style={{ background: i % 2 === 1 ? '#F6F1EA' : '#FDFCFA', border: '1px solid #E2DDD4', borderRadius: 8, padding: '18px 20px', borderLeft: '3px solid #C49A35' }}>
+                      <div style={{ fontFamily: "'Fraunces', serif", fontSize: 17, fontWeight: 400, color: '#0A1628', marginBottom: 6 }}>{type}</div>
+                      <p style={{ fontSize: 13, color: '#7A756E', lineHeight: 1.7 }}>{desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Example deal */}
+            <div className="sr sr-d2" style={{ background: '#0A1628', borderRadius: 8, padding: '22px 28px', display: 'flex', gap: 20, alignItems: 'flex-start' }}>
+              <div style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#D4B05A', minWidth: 90, paddingTop: 2 }}>Example deal</div>
+              <p style={{ fontSize: 13, color: '#C4BFB4', lineHeight: 1.75 }}>{s.deal}</p>
+            </div>
+
+          </div>
+        </section>
+      ))}
+
+      {/* CTA */}
+      <CTABlock
+        navigate={navigate}
+        headline="Have a deal<br />above <em style='font-style:italic;color:#C49A35'>£3 million?</em>"
+        sub="Tell us what you're working on. One of our principals will respond within one business day."
+      />
+    </div>
+  );
+}
+
+/* ─── About Page ─────────────────────────────────────────────────── */
+
+function AboutPage({ navigate }) {
+  const principals = [
+    {
+      n: '01',
+      name: 'Stephen Neal',
+      role: 'Jersey Markets & Lender Relationships',
+      body: 'Stephen has spent [X] years in Jersey finance, building Projenus Management into an established presence on the island. His network spans the banks, family offices, and private capital providers most active in the Channel Islands market — relationships built over years of working on property and funding mandates at the sharper end of the island\'s deal market. He leads the lender side of Corbière and brings direct knowledge of how capital is actually deployed here.',
+    },
+    {
+      n: '02',
+      name: 'Louis Frendo',
+      role: 'Origination & International Deal Flow',
+      body: 'Louis has spent the past decade working across commercial property development and finance in the UK and Channel Islands. Through Matterhorn Capital, he has structured and delivered roadside and mixed-use development schemes for operators including McDonald\'s, Starbucks, Travelodge, and Aldi — experience that gives him a borrower\'s understanding of what it actually takes to get a deal funded. His wider network, built across UK development, commodity brokerage, and international capital, extends Corbière\'s origination reach well beyond the island.',
+    },
+  ];
+
+  const terms = [
+    ['Non-circumvention', 'A non-circumvention agreement is signed at the outset of every engagement. The lenders we introduce are protected introductions. They will not approach you directly, and you will not be asked to deal with them outside our involvement.'],
+    ['Fee on completion', 'Our fee is payable on completion. There is no retainer, no upfront search fee, and no charge if a deal does not close. We are paid only when we deliver.'],
+    ['No conflicts', 'We act for borrower or lender on a given deal, not both. Any potential conflict is declared before we take a mandate and managed by exclusion where necessary.'],
+    ['Confidentiality', 'Every enquiry and every conversation is treated in confidence. Nothing advances without your instruction, and we do not share information without your approval.'],
+  ];
+
+  const stats = [
+    ['£3M+', 'Our primary deal size'],
+    ['Channel Islands & Europe', 'Our base and reach'],
+    ['Completion-only', 'When we earn our fee'],
+    ['12 weeks', 'Typical mandate-to-completion window'],
+  ];
+
+  return (
+    <div>
+      {/* Hero */}
+      <section style={{ backgroundImage: 'linear-gradient(rgba(10,22,40,0.78), rgba(10,22,40,0.90)), url(https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1600&q=80)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed', padding: '88px 48px 72px', position: 'relative', overflow: 'hidden' }} className="hero-pad">
+        <div style={{ position: 'absolute', top: 0, right: 0, width: '45%', height: '100%', background: 'linear-gradient(140deg, transparent 30%, rgba(27,107,100,0.12) 100%)', pointerEvents: 'none' }} />
+        <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative' }}>
+          <Eyebrow light>About Corbière Capital</Eyebrow>
+          <h1 className="page-title fade-up fade-up-d1" style={{
+            fontFamily: "'Fraunces', serif", fontSize: 58, fontWeight: 300,
+            lineHeight: 1.08, color: '#FDFCFA', maxWidth: 480, marginBottom: 24,
+          }}>
+            Two principals.<br /><em style={{ fontStyle: 'italic', color: '#C49A35' }}>One focus.</em>
+          </h1>
+          <p className="fade-up fade-up-d2" style={{ fontSize: 16, fontWeight: 300, color: '#C4BFB4', maxWidth: 520, lineHeight: 1.85 }}>
+            Corbière Capital is an independent property finance brokerage based in Jersey. We do not hold funds, take deposits, or engage in regulated activity. We place debt above £3M, connecting borrowers and lenders across the Channel Islands and Europe, and earn our fee when a transaction completes.
+          </p>
+        </div>
+      </section>
+
+      {/* Principals */}
+      <section className="section-pad" style={{ padding: '80px 48px', borderTop: '1px solid #E2DDD4' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          <Eyebrow>The partnership</Eyebrow>
+          <SectionTitle>Who we are</SectionTitle>
+          <div style={{ display: 'grid', gap: 14 }}>
+            {principals.map((p, i) => (
+              <div key={p.n} className={`bio-card sr sr-d${i+1}`} style={{
+                background: '#FDFCFA', border: '1px solid #E2DDD4', borderRadius: 8,
+                padding: '32px 36px', display: 'grid',
+                gridTemplateColumns: '240px 1fr', gap: 32, alignItems: 'start',
+              }}>
+                <div>
+                  <div style={{ fontFamily: "'Fraunces', serif", fontSize: 38, fontWeight: 300, color: '#C4BFB4', lineHeight: 1, marginBottom: 10 }}>{p.n}</div>
+                  <div style={{ fontFamily: "'Fraunces', serif", fontSize: 22, fontWeight: 400, color: '#0A1628', lineHeight: 1.2, marginBottom: 6 }}>{p.name}</div>
+                  <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#C49A35' }}>{p.role}</div>
+                </div>
+                <p style={{ fontSize: 15, lineHeight: 1.85, color: '#7A756E' }}>{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How we work */}
+      <section className="section-pad" style={{ padding: '80px 48px', borderTop: '1px solid #E2DDD4', background: '#FDFCFA' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          <Eyebrow>How we work</Eyebrow>
+          <SectionTitle>Our terms, plainly stated.</SectionTitle>
+          <div className="grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+            {terms.map(([title, body], i) => (
+              <div key={title} className={`sr sr-d${i+1}`} style={{ background: '#F6F1EA', border: '1px solid #E2DDD4', borderRadius: 8, padding: '28px 32px' }}>
+                <h4 style={{ fontFamily: "'Fraunces', serif", fontSize: 20, fontWeight: 400, color: '#0A1628', marginBottom: 10 }}>{title}</h4>
+                <p style={{ fontSize: 14, color: '#7A756E', lineHeight: 1.8 }}>{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Jersey context */}
+      <section className="section-pad" style={{ padding: '80px 48px', borderTop: '1px solid #E2DDD4' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          <Eyebrow>Our market</Eyebrow>
+          <div className="grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 52, alignItems: 'start' }}>
+            <div>
+              <h2 style={{ fontFamily: "'Fraunces', serif", fontSize: 36, fontWeight: 400, lineHeight: 1.2, color: '#0A1628', marginBottom: 22 }}>
+                The gap above<br /><em style={{ fontStyle: 'italic', color: '#C49A35' }}>£3 million.</em>
+              </h2>
+              <p style={{ fontSize: 15, fontWeight: 300, color: '#7A756E', lineHeight: 1.85, marginBottom: 16 }}>
+                The Channel Islands property finance market has a structural gap above £3M. Local banks are cautious at that level. UK and European lenders are active but rarely accessible without a trusted introduction. That is where deals tend to stall.
+              </p>
+              <p style={{ fontSize: 15, fontWeight: 300, color: '#7A756E', lineHeight: 1.85 }}>
+                We work across Jersey, Guernsey, and into European markets including Spain, Portugal, and the wider Mediterranean. We know which lenders are genuinely deploying capital, the terms they will accept, and how to structure a mandate that reaches them efficiently. An established base of international and offshore clients adds deal flow beyond what the local market alone would generate.
+              </p>
+            </div>
+            <div style={{ display: 'grid', gap: 10, paddingTop: 4 }}>
+              {stats.map(([val, label], i) => (
+                <div key={val} className={`sr sr-d${i+1}`} style={{
+                  display: 'flex', alignItems: 'center', gap: 22,
+                  padding: '18px 22px', background: '#FDFCFA',
+                  border: '1px solid #E2DDD4', borderRadius: 6,
+                  transition: 'border-color 0.2s',
+                }}
+                onMouseEnter={e => e.currentTarget.style.borderColor = '#C49A35'}
+                onMouseLeave={e => e.currentTarget.style.borderColor = '#E2DDD4'}>
+                  <div className="stat-val stat-pop" style={{ fontFamily: "'Fraunces', serif", fontSize: 28, fontWeight: 300, color: '#C49A35', minWidth: 100 }}>{val}</div>
+                  <div style={{ fontSize: 13, color: '#7A756E' }}>{label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <CTABlock
+        navigate={navigate}
+        headline="Ready to discuss<br /><em style='font-style:italic;color:#C49A35'>your deal?</em>"
+        sub="Tell us about your mandate. All enquiries are treated in strict confidence."
+      />
+    </div>
+  );
+}
+
+/* ─── Enquire Page ───────────────────────────────────────────────── */
+
+function EnquirePage() {
+  const [form, setForm] = useState({ name: '', contact: '', role: 'Direct borrower', type: 'Development Finance', size: '', location: '', timeline: 'Standard (4–12 weeks)', description: '' });
+  const [submitted, setSubmitted] = useState(false);
+  const [focused, setFocused] = useState(null);
+
+  const update = k => e => setForm(f => ({ ...f, [k]: e.target.value }));
+  const isIntermediary = form.role === 'Intermediary / broker' || form.role === 'Property agent' || form.role === 'Solicitor / accountant';
+
+  const fieldStyle = (name) => ({
+    width: '100%',
+    background: focused === name ? '#FDFCFA' : '#F6F1EA',
+    border: `1px solid ${focused === name ? '#C49A35' : '#E2DDD4'}`,
+    padding: '12px 14px',
+    fontFamily: "'Epilogue', sans-serif",
+    fontSize: 14, fontWeight: 300, color: '#0A1628',
+    outline: 'none', borderRadius: 0,
+    transition: 'border-color 0.2s, background 0.2s',
+    boxSizing: 'border-box',
+  });
+
+  const labelStyle = {
+    display: 'block', fontSize: 11, fontWeight: 500,
+    letterSpacing: '0.1em', textTransform: 'uppercase',
+    color: '#7A756E', marginBottom: 7,
+    fontFamily: "'Epilogue', sans-serif",
+  };
+
+  const WEB3FORMS_KEY = '356a19d6-f491-420c-8045-d521271d746b';
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Corbière Capital enquiry — ${form.role} — ${form.type}`,
+          ...form,
+        }),
+      });
+    } catch (_) {}
+    setSubmitted(true);
+  };
+
+  if (submitted) {
+    return (
+      <div style={{ background: '#F6F1EA', minHeight: '65vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 48 }}>
+        <div style={{ textAlign: 'center', maxWidth: 480 }} className="fade-up">
+          <div style={{ fontFamily: "'Fraunces', serif", fontSize: 58, fontWeight: 300, color: '#C49A35', marginBottom: 18 }}>Thank you.</div>
+          <p style={{ fontSize: 16, fontWeight: 300, color: '#7A756E', lineHeight: 1.85, marginBottom: 28 }}>
+            {isIntermediary
+              ? 'We have received your brief and will come back to you within 48 hours with a view on whether we can place it. All information is treated in strict confidence.'
+              : 'We have received your enquiry and one of our principals will respond within one business day. All information is treated in strict confidence.'}
+          </p>
+          <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#C4BFB4' }}>Corbière Capital Ltd</div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {/* Header */}
+      <section style={{ backgroundImage: 'linear-gradient(rgba(10,22,40,0.78), rgba(10,22,40,0.90)), url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed', padding: '80px 48px 64px', position: 'relative', overflow: 'hidden' }} className="hero-pad">
+        <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative' }}>
+          <Eyebrow light>Get in touch</Eyebrow>
+          <h1 className="page-title fade-up fade-up-d1" style={{ fontFamily: "'Fraunces', serif", fontSize: 56, fontWeight: 300, lineHeight: 1.08, color: '#FDFCFA', maxWidth: 480, marginBottom: 20 }}>
+            {isIntermediary
+              ? <span>Send us<br /><em style={{ fontStyle: 'italic', color: '#C49A35' }}>the brief.</em></span>
+              : <span>Tell us about<br /><em style={{ fontStyle: 'italic', color: '#C49A35' }}>your deal.</em></span>}
+          </h1>
+          <p className="fade-up fade-up-d2" style={{ fontSize: 15, fontWeight: 300, color: '#C4BFB4', maxWidth: 440, lineHeight: 1.85 }}>
+            We work across the Channel Islands and Europe on property finance deals from £3M. All enquiries are treated in strict confidence. One of our principals responds within one business day.
+          </p>
+        </div>
+      </section>
+
+      {/* Form */}
+      <section className="section-pad" style={{ padding: '64px 48px 80px', borderTop: '1px solid #E2DDD4' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          <form onSubmit={handleSubmit}>
+            <div className="enquire-cols" style={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: 60, alignItems: 'start' }}>
+
+              {/* Form fields */}
+              <div>
+                {/* Row 1: Name + Contact */}
+                <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+                  <div>
+                    <label style={labelStyle}>Your name</label>
+                    <input required style={fieldStyle('name')} value={form.name} onChange={update('name')} placeholder="Full name" onFocus={() => setFocused('name')} onBlur={() => setFocused(null)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Email or phone</label>
+                    <input required style={fieldStyle('contact')} value={form.contact} onChange={update('contact')} placeholder="How to reach you" onFocus={() => setFocused('contact')} onBlur={() => setFocused(null)} />
+                  </div>
+                </div>
+
+                {/* Row 2: Role + Deal Type */}
+                <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+                  <div>
+                    <label style={labelStyle}>Your role</label>
+                    <select style={{ ...fieldStyle('role'), cursor: 'pointer' }} value={form.role} onChange={update('role')} onFocus={() => setFocused('role')} onBlur={() => setFocused(null)}>
+                      <option>Direct borrower</option>
+                      <option>Intermediary / broker</option>
+                      <option>Property agent</option>
+                      <option>Solicitor / accountant</option>
+                      <option>Lender / capital provider</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Finance type</label>
+                    <select style={{ ...fieldStyle('type'), cursor: 'pointer' }} value={form.type} onChange={update('type')} onFocus={() => setFocused('type')} onBlur={() => setFocused(null)}>
+                      <option>Development Finance</option>
+                      <option>Senior Bridging</option>
+                      <option>Commercial Property</option>
+                      <option>Residential Mortgage</option>
+                      <option>Hotel Finance</option>
+                      <option>Mixed-Use</option>
+                      <option>Other / Not sure</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Row 3: Loan size + Location */}
+                <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+                  <div>
+                    <label style={labelStyle}>Approx. loan size</label>
+                    <input style={fieldStyle('size')} value={form.size} onChange={update('size')} placeholder="e.g. £8M" onFocus={() => setFocused('size')} onBlur={() => setFocused(null)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Property location</label>
+                    <input style={fieldStyle('location')} value={form.location} onChange={update('location')} placeholder="e.g. Jersey, Marbella" onFocus={() => setFocused('location')} onBlur={() => setFocused(null)} />
+                  </div>
+                </div>
+
+                {/* Row 4: Timeline */}
+                <div style={{ marginBottom: 16 }}>
+                  <label style={labelStyle}>Timeline</label>
+                  <select style={{ ...fieldStyle('timeline'), cursor: 'pointer' }} value={form.timeline} onChange={update('timeline')} onFocus={() => setFocused('timeline')} onBlur={() => setFocused(null)}>
+                    <option>Urgent — need to move within 4 weeks</option>
+                    <option>Standard (4–12 weeks)</option>
+                    <option>Planning ahead — no immediate pressure</option>
+                  </select>
+                </div>
+
+                {/* Row 5: Description */}
+                <div style={{ marginBottom: 24 }}>
+                  <label style={labelStyle}>Brief description</label>
+                  <textarea
+                    style={{ ...fieldStyle('desc'), minHeight: 120, resize: 'vertical', lineHeight: 1.7 }}
+                    value={form.description} onChange={update('description')}
+                    placeholder={isIntermediary ? 'Asset type, borrower profile, loan size, location, key constraints. Your client details will be kept strictly confidential.' : 'Asset type, current status, any planning or title issues, key timeline constraints…'}
+                    onFocus={() => setFocused('desc')} onBlur={() => setFocused(null)}
+                  />
+                </div>
+
+                <div style={{ borderLeft: '2px solid #C49A35', paddingLeft: 16, marginBottom: 26 }}>
+                  <p style={{ fontSize: 12, color: '#7A756E', lineHeight: 1.75 }}>
+                    {isIntermediary
+                      ? 'Your client details are fully protected. We sign a non-circumvention agreement before progressing. Fee share agreed in writing before we act.'
+                      : 'All enquiries are treated in strict confidence. A non-circumvention agreement is signed at the outset of every engagement. We respond within one business day.'}
+                  </p>
+                </div>
+
+                <button type="submit" style={{ background: '#C49A35', color: '#0A1628', border: 'none', padding: '14px 32px', fontFamily: "'Epilogue', sans-serif", fontSize: 12, fontWeight: 500, letterSpacing: '0.09em', textTransform: 'uppercase', cursor: 'pointer', transition: 'background 0.2s' }}
+                  onMouseEnter={e => e.currentTarget.style.background = '#A8832A'}
+                  onMouseLeave={e => e.currentTarget.style.background = '#C49A35'}>
+                  {isIntermediary ? 'Send deal brief' : 'Send enquiry'}
+                </button>
+              </div>
+
+              {/* Sidebar */}
+              <div style={{ paddingTop: 2 }}>
+                {isIntermediary ? (
+                  <>
+                    <div style={{ background: '#F5EFE0', border: '1px solid #C49A35', borderRadius: 8, padding: '26px 28px', marginBottom: 14 }}>
+                      <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#C49A35', marginBottom: 10 }}>Your client is protected</div>
+                      <p style={{ fontSize: 14, color: '#0A1628', lineHeight: 1.8 }}>We sign a non-circumvention agreement before progressing. We will never contact your client directly or accept a mandate from them independently.</p>
+                    </div>
+                    <div style={{ background: '#FDFCFA', border: '1px solid #E2DDD4', borderRadius: 8, padding: '26px 28px' }}>
+                      <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#7A756E', marginBottom: 14 }}>What happens next</div>
+                      {['We review your brief within 48 hours.', 'We tell you whether we can place it and likely terms.', 'You decide whether to proceed — no commitment yet.', 'We agree fee split in writing before acting.', 'We handle placement; you stay on the deal.'].map((step, i) => (
+                        <div key={i} style={{ display: 'flex', gap: 14, marginBottom: 12, alignItems: 'flex-start' }}>
+                          <div style={{ fontFamily: "'Fraunces', serif", fontSize: 16, fontWeight: 300, color: '#C4BFB4', minWidth: 22, marginTop: 1 }}>{String(i+1).padStart(2,'0')}</div>
+                          <div style={{ fontSize: 13, color: '#7A756E', lineHeight: 1.65 }}>{step}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div style={{ background: '#F5EFE0', border: '1px solid #C49A35', borderRadius: 8, padding: '26px 28px', marginBottom: 14 }}>
+                      <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#C49A35', marginBottom: 10 }}>Strict confidence</div>
+                      <p style={{ fontSize: 14, color: '#0A1628', lineHeight: 1.8 }}>Every enquiry is treated in complete confidence. We will not share your details or approach any lender without your explicit instruction.</p>
+                    </div>
+                    <div style={{ background: '#FDFCFA', border: '1px solid #E2DDD4', borderRadius: 8, padding: '26px 28px' }}>
+                      <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#7A756E', marginBottom: 14 }}>What happens next</div>
+                      {['We review your enquiry.', 'We respond within one business day.', "If there's a fit, we arrange a brief call.", 'We sign a non-circumvention before progressing.', 'We approach lenders on your behalf.'].map((step, i) => (
+                        <div key={i} style={{ display: 'flex', gap: 14, marginBottom: 12, alignItems: 'flex-start' }}>
+                          <div style={{ fontFamily: "'Fraunces', serif", fontSize: 16, fontWeight: 300, color: '#C4BFB4', minWidth: 22, marginTop: 1 }}>{String(i+1).padStart(2,'0')}</div>
+                          <div style={{ fontSize: 13, color: '#7A756E', lineHeight: 1.65 }}>{step}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ─── Intermediaries Page ────────────────────────────────────────── */
+
+function IntermediariesPage({ navigate }) {
+  const steps = [
+    { n: '01', title: 'Send us the brief', body: 'Share what you know — asset type, loan size, location, timeline. Nothing formal at this stage. We will tell you quickly whether it is a deal we can place.' },
+    { n: '02', title: 'We take it from here', body: 'We approach the right lenders from our network. You stay informed at every stage. We do not contact your client directly without your explicit instruction.' },
+    { n: '03', title: 'You earn on completion', body: 'When the deal closes, we share our fee with you. No placement, no payment. Our interests are aligned.' },
+  ];
+  const commitments = [
+    ['Your client stays yours', 'We sign a non-circumvention agreement at the outset. Your client introduction is a protected relationship. We will never approach them independently or accept a direct mandate from them on a deal you introduced.'],
+    ['You stay on the deal', 'We keep you involved throughout. Term sheets, lender feedback, and heads of terms come to you first. You are the relationship — we are the placement engine behind it.'],
+    ['No upfront cost', 'There is no referral registration fee, no retainer, and no charge of any kind unless we complete. If we cannot place the deal, nobody pays anything.'],
+    ['Fast turnaround on briefs', 'Send us a deal brief and we will give you a preliminary view within 48 hours — whether we think we can place it, likely lender types, and indicative terms. No commitment required from either side.'],
+  ];
+  return (
+    <div>
+      {/* Hero */}
+      <section style={{ backgroundImage: 'linear-gradient(rgba(10,22,40,0.80), rgba(10,22,40,0.92)), url(https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed', padding: '88px 48px 72px', position: 'relative', overflow: 'hidden' }} className="hero-pad">
+        <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative' }}>
+          <Eyebrow light>For Brokers &amp; Introducers</Eyebrow>
+          <h1 className="page-title fade-up fade-up-d1" style={{ fontFamily: "'Fraunces', serif", fontSize: 58, fontWeight: 300, lineHeight: 1.08, color: '#FDFCFA', maxWidth: 540, marginBottom: 24 }}>
+            You source the deal.<br /><em style={{ fontStyle: 'italic', color: '#C49A35' }}>We place it.</em>
+          </h1>
+          <p className="fade-up fade-up-d2" style={{ fontSize: 16, fontWeight: 300, color: '#C4BFB4', maxWidth: 500, lineHeight: 1.85, marginBottom: 36 }}>
+            We work with mortgage brokers, property agents, solicitors, and accountants who come across property finance requirements above £3M. Send us the deal. We handle the placement and share the fee on completion.
+          </p>
+          <div className="fade-up fade-up-d3" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <Btn onClick={() => navigate('enquire')}>Send us a deal brief</Btn>
+            <Btn variant="ghost" onClick={() => navigate('about')}>About Corbière</Btn>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="section-pad" style={{ padding: '80px 48px', borderTop: '1px solid #E2DDD4' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          <Eyebrow>How it works</Eyebrow>
+          <SectionTitle>Simple from your end.</SectionTitle>
+          <div className="grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14 }}>
+            {steps.map((s, i) => (
+              <div key={s.n} className={`sr sr-d${i+1}`} style={{ background: '#FDFCFA', border: '1px solid #E2DDD4', borderRadius: 8, padding: '32px 28px' }}>
+                <div style={{ fontFamily: "'Fraunces', serif", fontSize: 38, fontWeight: 300, color: '#E2DDD4', lineHeight: 1, marginBottom: 18 }}>{s.n}</div>
+                <h4 style={{ fontFamily: "'Fraunces', serif", fontSize: 20, fontWeight: 400, color: '#0A1628', marginBottom: 10, lineHeight: 1.25 }}>{s.title}</h4>
+                <p style={{ fontSize: 14, color: '#7A756E', lineHeight: 1.8 }}>{s.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What you earn */}
+      <section className="section-pad" style={{ padding: '80px 48px', borderTop: '1px solid #E2DDD4', background: '#FDFCFA' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          <div className="grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 60, alignItems: 'start' }}>
+            <div>
+              <Eyebrow>Your fee</Eyebrow>
+              <h2 style={{ fontFamily: "'Fraunces', serif", fontSize: 36, fontWeight: 400, lineHeight: 1.2, color: '#0A1628', marginBottom: 22 }}>
+                Paid on completion.<br /><em style={{ fontStyle: 'italic', color: '#C49A35' }}>Not before.</em>
+              </h2>
+              <p style={{ fontSize: 15, fontWeight: 300, color: '#7A756E', lineHeight: 1.85, marginBottom: 16 }}>
+                Our standard brokerage fee is 1.5% of the loan amount, charged to the borrower on completion. We share a portion of that with introducers who bring us a deal that completes.
+              </p>
+              <p style={{ fontSize: 15, fontWeight: 300, color: '#7A756E', lineHeight: 1.85 }}>
+                The exact split depends on the nature of your involvement — how much of the client relationship you hold, whether you continue through the process, and the complexity of the mandate. We agree this before we start, in writing, with no ambiguity.
+              </p>
+            </div>
+            <div style={{ display: 'grid', gap: 10, paddingTop: 4 }}>
+              {[
+                ['1.5%', 'Our standard fee, charged to borrower on completion'],
+                ['Written agreement', 'Fee split agreed and documented before we proceed'],
+                ['No placement, no fee', 'You earn nothing unless the deal closes — nor do we'],
+                ['48 hours', 'Our response time on any deal brief you send us'],
+              ].map(([val, label], i) => (
+                <div key={i} className={`sr sr-d${i+1}`} style={{ display: 'flex', alignItems: 'center', gap: 22, padding: '18px 22px', background: '#F6F1EA', border: '1px solid #E2DDD4', borderRadius: 6, transition: 'border-color 0.2s' }}
+                  onMouseEnter={e => e.currentTarget.style.borderColor = '#C49A35'}
+                  onMouseLeave={e => e.currentTarget.style.borderColor = '#E2DDD4'}>
+                  <div style={{ fontFamily: "'Fraunces', serif", fontSize: 22, fontWeight: 300, color: '#C49A35', minWidth: 110 }}>{val}</div>
+                  <div style={{ fontSize: 13, color: '#7A756E', lineHeight: 1.6 }}>{label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our commitments */}
+      <section className="section-pad" style={{ padding: '80px 48px', borderTop: '1px solid #E2DDD4' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          <Eyebrow>Our commitments to you</Eyebrow>
+          <SectionTitle>We protect your position.</SectionTitle>
+          <div className="grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+            {commitments.map(([title, body], i) => (
+              <div key={title} className={`sr sr-d${i+1}`} style={{ background: '#FDFCFA', border: '1px solid #E2DDD4', borderRadius: 8, padding: '28px 32px' }}>
+                <h4 style={{ fontFamily: "'Fraunces', serif", fontSize: 20, fontWeight: 400, color: '#0A1628', marginBottom: 10 }}>{title}</h4>
+                <p style={{ fontSize: 14, color: '#7A756E', lineHeight: 1.8 }}>{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Who we work with */}
+      <section className="section-pad" style={{ padding: '64px 48px', borderTop: '1px solid #E2DDD4', background: '#FDFCFA' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', gap: 60, alignItems: 'center', flexWrap: 'wrap' }}>
+          <div style={{ flex: '1 1 300px' }}>
+            <Eyebrow>Who we work with</Eyebrow>
+            <h3 style={{ fontFamily: "'Fraunces', serif", fontSize: 28, fontWeight: 400, color: '#0A1628', lineHeight: 1.3, marginBottom: 14 }}>If you touch property deals, we can work together.</h3>
+            <p style={{ fontSize: 15, color: '#7A756E', lineHeight: 1.85 }}>We regularly work with mortgage brokers, commercial property agents, solicitors, accountants, and wealth managers who encounter financing requirements outside their primary offering.</p>
+          </div>
+          <div style={{ flex: '1 1 300px', display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            {['Mortgage brokers', 'Commercial agents', 'Solicitors & conveyancers', 'Accountants & tax advisers', 'Wealth managers', 'Private client advisers', 'Property developers', 'Family office advisers'].map((t, i) => (
+              <span key={i} className={`sr sr-d${(i%4)+1}`} style={{ fontSize: 12, fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#C49A35', background: '#F5EFE0', padding: '8px 14px', borderRadius: 4, border: '1px solid rgba(196,154,53,0.2)' }}>{t}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="cta-wrap" style={{ padding: '0 48px 80px' }}>
+        <div className="cta-block cta-shimmer sr" style={{ maxWidth: 1200, margin: '0 auto', background: '#0A1628', borderRadius: 8, padding: '52px 52px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 40 }}>
+          <h2 className="cta-headline" style={{ fontFamily: "'Fraunces', serif", fontSize: 36, fontWeight: 300, color: '#FDFCFA', lineHeight: 1.2, maxWidth: 360 }}>
+            Have a deal<br /><em style={{ fontStyle: 'italic', color: '#C49A35' }}>worth introducing?</em>
+          </h2>
+          <div>
+            <p style={{ fontSize: 14, color: '#C4BFB4', marginBottom: 22, maxWidth: 300, lineHeight: 1.8 }}>Send us a brief — asset type, location, loan size, timeline. We will come back to you within 48 hours with a view on whether we can place it.</p>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <Btn onClick={() => navigate('enquire')}>Send a deal brief</Btn>
+              <Btn variant="ghost" onClick={() => navigate('about')}>Meet the team</Btn>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ─── App Shell ──────────────────────────────────────────────────── */
+
+function App() {
+  const [page, setPage] = useState(() => sessionStorage.getItem('cc_page') || 'home');
+
+  const navigate = (p) => {
+    setPage(p);
+    sessionStorage.setItem('cc_page', p);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  // Scroll-reveal observer — re-runs on page change so new elements are picked up
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); }
+      }),
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+    // Small delay so React has painted the new page
+    const t = setTimeout(() => {
+      document.querySelectorAll('.sr:not(.in-view), .eyebrow-wrap:not(.in-view), .stat-pop:not(.in-view)').forEach(el => obs.observe(el));
+    }, 50);
+    return () => { clearTimeout(t); obs.disconnect(); };
+  }, [page]);
+
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Nav page={page} navigate={navigate} />
+      <main style={{ flex: 1 }}>
+        {page === 'home'           && <HomePage           navigate={navigate} />}
+        {page === 'sectors'        && <SectorsPage        navigate={navigate} />}
+        {page === 'intermediaries' && <IntermediariesPage navigate={navigate} />}
+        {page === 'about'          && <AboutPage          navigate={navigate} />}
+        {page === 'enquire'        && <EnquirePage />}
+      </main>
+      <Footer navigate={navigate} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
