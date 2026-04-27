@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Corbière Capital — Channel Islands & European Finance Brokerage</title>
+<title>Montclair Capital — Channel Islands & European Finance Brokerage</title>
 
 <style>
 /* Fonts */
@@ -216,22 +216,18 @@ const { useState, useEffect, useRef } = React;
 /* ─── Logo ───────────────────────────────────────────────────────── */
 
 function LogoMark({ size = 22, color = '#FDFCFA' }) {
-  // Geometric Corbière lighthouse — tower, lantern room, peaked cap, causeway line
-  const w = size * (13 / 24);
+  // Geometric mountain mark — two peaks, gold summit accent
+  const w = size;
   return (
-    <svg width={w} height={size} viewBox="0 0 13 24" fill="none" style={{ display: 'block', flexShrink: 0 }}>
-      {/* Causeway / sea line */}
-      <rect x="0" y="22" width="13" height="1.5" fill={color} opacity="0.3" rx="0.5"/>
-      {/* Rocky base */}
-      <path d="M2,22 L2,19.5 Q6.5,17.5 11,19.5 L11,22 Z" fill={color} opacity="0.45"/>
-      {/* Tower */}
-      <rect x="5" y="10" width="3" height="10" fill={color}/>
-      {/* Lantern room — slightly wider */}
-      <rect x="3.5" y="7" width="6" height="4" fill={color}/>
-      {/* Peaked cap */}
-      <polygon points="4,7 6.5,2.5 9,7" fill={color}/>
-      {/* Light — gold */}
-      <circle cx="6.5" cy="9" r="1.2" fill="#C49A35"/>
+    <svg width={w} height={size} viewBox="0 0 20 20" fill="none" style={{ display: 'block', flexShrink: 0 }}>
+      {/* Base line */}
+      <rect x="0" y="18.5" width="20" height="1.5" fill={color} opacity="0.25" rx="0.5"/>
+      {/* Left peak — lower, receding */}
+      <polygon points="0,18.5 7,7 13.5,18.5" fill={color} opacity="0.45"/>
+      {/* Right peak — dominant */}
+      <polygon points="6,18.5 13,1 20,18.5" fill={color}/>
+      {/* Gold summit cap */}
+      <polygon points="11,5.5 13,1 15,5.5" fill="#C49A35"/>
     </svg>
   );
 }
@@ -334,7 +330,7 @@ function Nav({ page, navigate }) {
         }}>
           <LogoMark size={22} color="#FDFCFA" />
           <span style={{ fontFamily: "'Fraunces', serif", fontSize: 19, fontWeight: 400, color: '#FDFCFA', letterSpacing: '0.02em' }}>
-            Corbière
+            Montclair
           </span>
         </span>
 
@@ -422,7 +418,7 @@ function Footer({ navigate }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
             <LogoMark size={28} color="#FDFCFA" />
             <span style={{ fontFamily: "'Fraunces', serif", fontSize: 22, fontWeight: 300, color: '#FDFCFA', lineHeight: 1 }}>
-              Corbière Capital
+              Montclair Capital
             </span>
           </div>
           <div style={{ fontSize: 12, color: '#7A756E', fontWeight: 300, letterSpacing: '0.05em' }}>
@@ -445,14 +441,14 @@ function Footer({ navigate }) {
             ))}
           </div>
           <div style={{ fontSize: 11, color: '#4A4540', lineHeight: 1.9 }}>
-            Corbière Capital Ltd · Incorporated in Jersey<br />
+            Montclair Capital Ltd · Incorporated in Jersey<br />
             Non-regulated activity only. All enquiries confidential.
           </div>
         </div>
       </div>
       <div className="footer-copy" style={{ borderTop: '1px solid rgba(255,255,255,0.05)', padding: '16px 48px', maxWidth: 1200, margin: '0 auto' }}>
         <span style={{ fontSize: 10, color: '#4A4540', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-          © 2025 Corbière Capital Ltd
+          © 2025 Montclair Capital Ltd
         </span>
       </div>
     </footer>
@@ -481,7 +477,7 @@ function GeometricBg() {
 function HeroSection({ navigate }) {
   return (
     <section style={{
-      backgroundImage: 'linear-gradient(rgba(10,22,40,0.72), rgba(10,22,40,0.88)), url(https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1600&q=80)',
+      backgroundImage: 'linear-gradient(rgba(10,22,40,0.72), rgba(10,22,40,0.88)), url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80)',
       backgroundSize: 'cover',
       backgroundPosition: 'center',
       backgroundAttachment: 'fixed',
@@ -640,7 +636,7 @@ function CredentialsSection() {
   return (
     <section className="section-pad" style={{ padding: '80px 48px', borderTop: '1px solid #E2DDD4' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <Eyebrow>04 — Why Corbière</Eyebrow>
+        <Eyebrow>04 — Why Montclair</Eyebrow>
         <SectionTitle>Our terms are simple.</SectionTitle>
         <div className="grid-3 credentials-row" style={{
           display: 'grid', gridTemplateColumns: 'repeat(3,1fr)',
@@ -922,13 +918,13 @@ function AboutPage({ navigate }) {
       n: '01',
       name: 'Stephen Neal',
       role: 'Jersey Markets & Lender Relationships',
-      body: 'Stephen has spent [X] years in Jersey finance, building Projenus Management into an established presence on the island. His network spans the banks, family offices, and private capital providers most active in the Channel Islands market — relationships built over years of working on property and funding mandates at the sharper end of the island\'s deal market. He leads the lender side of Corbière and brings direct knowledge of how capital is actually deployed here.',
+      body: 'Stephen has spent [X] years in Jersey finance, building Projenus Management into an established presence on the island. His network spans the banks, family offices, and private capital providers most active in the Channel Islands market — relationships built over years of working on property and funding mandates at the sharper end of the island\'s deal market. He leads the lender side of Montclair and brings direct knowledge of how capital is actually deployed here.',
     },
     {
       n: '02',
       name: 'Louis Frendo',
       role: 'Origination & International Deal Flow',
-      body: 'Louis has spent the past decade working across commercial property development and finance in the UK and Channel Islands. Through Matterhorn Capital, he has structured and delivered roadside and mixed-use development schemes for operators including McDonald\'s, Starbucks, Travelodge, and Aldi — experience that gives him a borrower\'s understanding of what it actually takes to get a deal funded. His wider network, built across UK development, commodity brokerage, and international capital, extends Corbière\'s origination reach well beyond the island.',
+      body: 'Louis has spent the past decade working across commercial property development and finance in the UK and Channel Islands. Through Matterhorn Capital, he has structured and delivered roadside and mixed-use development schemes for operators including McDonald\'s, Starbucks, Travelodge, and Aldi — experience that gives him a borrower\'s understanding of what it actually takes to get a deal funded. His wider network, built across UK development, commodity brokerage, and international capital, extends Montclair\'s origination reach well beyond the island.',
     },
   ];
 
@@ -949,10 +945,10 @@ function AboutPage({ navigate }) {
   return (
     <div>
       {/* Hero */}
-      <section style={{ backgroundImage: 'linear-gradient(rgba(10,22,40,0.78), rgba(10,22,40,0.90)), url(https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1600&q=80)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed', padding: '88px 48px 72px', position: 'relative', overflow: 'hidden' }} className="hero-pad">
+      <section style={{ backgroundImage: 'linear-gradient(rgba(10,22,40,0.78), rgba(10,22,40,0.90)), url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed', padding: '88px 48px 72px', position: 'relative', overflow: 'hidden' }} className="hero-pad">
         <div style={{ position: 'absolute', top: 0, right: 0, width: '45%', height: '100%', background: 'linear-gradient(140deg, transparent 30%, rgba(27,107,100,0.12) 100%)', pointerEvents: 'none' }} />
         <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative' }}>
-          <Eyebrow light>About Corbière Capital</Eyebrow>
+          <Eyebrow light>About Montclair Capital</Eyebrow>
           <h1 className="page-title fade-up fade-up-d1" style={{
             fontFamily: "'Fraunces', serif", fontSize: 58, fontWeight: 300,
             lineHeight: 1.08, color: '#FDFCFA', maxWidth: 480, marginBottom: 24,
@@ -960,7 +956,7 @@ function AboutPage({ navigate }) {
             Two principals.<br /><em style={{ fontStyle: 'italic', color: '#C49A35' }}>One focus.</em>
           </h1>
           <p className="fade-up fade-up-d2" style={{ fontSize: 16, fontWeight: 300, color: '#C4BFB4', maxWidth: 520, lineHeight: 1.85 }}>
-            Corbière Capital is an independent property finance brokerage based in Jersey. We do not hold funds, take deposits, or engage in regulated activity. We place debt above £3M, connecting borrowers and lenders across the Channel Islands and Europe, and earn our fee when a transaction completes.
+            Montclair Capital is an independent property finance brokerage based in Jersey. We do not hold funds, take deposits, or engage in regulated activity. We place debt above £3M, connecting borrowers and lenders across the Channel Islands and Europe, and earn our fee when a transaction completes.
           </p>
         </div>
       </section>
@@ -1089,7 +1085,7 @@ function EnquirePage() {
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `Corbière Capital enquiry — ${form.role} — ${form.type}`,
+          subject: `Montclair Capital enquiry — ${form.role} — ${form.type}`,
           ...form,
         }),
       });
@@ -1107,7 +1103,7 @@ function EnquirePage() {
               ? 'We have received your brief and will come back to you within 48 hours with a view on whether we can place it. All information is treated in strict confidence.'
               : 'We have received your enquiry and one of our principals will respond within one business day. All information is treated in strict confidence.'}
           </p>
-          <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#C4BFB4' }}>Corbière Capital Ltd</div>
+          <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#C4BFB4' }}>Montclair Capital Ltd</div>
         </div>
       </div>
     );
@@ -1287,7 +1283,7 @@ function IntermediariesPage({ navigate }) {
   return (
     <div>
       {/* Hero */}
-      <section style={{ backgroundImage: 'linear-gradient(rgba(10,22,40,0.80), rgba(10,22,40,0.92)), url(https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed', padding: '88px 48px 72px', position: 'relative', overflow: 'hidden' }} className="hero-pad">
+      <section style={{ backgroundImage: 'linear-gradient(rgba(10,22,40,0.80), rgba(10,22,40,0.92)), url(https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=80)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed', padding: '88px 48px 72px', position: 'relative', overflow: 'hidden' }} className="hero-pad">
         <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative' }}>
           <Eyebrow light>For Brokers &amp; Introducers</Eyebrow>
           <h1 className="page-title fade-up fade-up-d1" style={{ fontFamily: "'Fraunces', serif", fontSize: 58, fontWeight: 300, lineHeight: 1.08, color: '#FDFCFA', maxWidth: 540, marginBottom: 24 }}>
@@ -1298,7 +1294,7 @@ function IntermediariesPage({ navigate }) {
           </p>
           <div className="fade-up fade-up-d3" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <Btn onClick={() => navigate('enquire')}>Send us a deal brief</Btn>
-            <Btn variant="ghost" onClick={() => navigate('about')}>About Corbière</Btn>
+            <Btn variant="ghost" onClick={() => navigate('about')}>About Montclair</Btn>
           </div>
         </div>
       </section>
